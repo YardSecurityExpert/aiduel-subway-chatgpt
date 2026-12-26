@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Prague Metro — Live 3D</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="world"></canvas><canvas id="hud"></canvas>
+    <div id="shade"></div>
+    <header>
+      <svg width="42" height="42" viewBox="0 0 42 42">
+        <rect width="42" height="42" rx="11" fill="#ee3648" />
+        <path
+          fill="white"
+          d="M6 9h6l9 12 9-12h6v17h-6V18l-6 8h4l-7 8-7-8h4l-6-8v8H6z"
+        /></svg
+      >Prague Metro <small>3D</small>
+    </header>
+    <div id="status">
+      <div class="panel">
+        <i></i><strong id="state">Connecting</strong><time></time>
+      </div>
+      <button
+        id="info"
+        class="panel"
+        title="Data and sources"
+        aria-label="Data and sources"
+        data-icon="info"
+      ></button>
+    </div>
+    <div id="notice"></div>
+    <div id="filters" class="panel">
+      <button id="all" class="active">All lines <b>–</b></button>
+    </div>
+    <div id="modes" class="panel">
+      <button class="active" id="free" data-icon="camera">Free camera</button
+      ><button id="ride" data-icon="train">Ride train</button>
+    </div>
+    <div id="tools">
+      <button id="north" class="panel" title="Face north">
+        <span>N</span
+        ><svg width="20" height="22" viewBox="0 0 20 22">
+          <path d="M10 0L16 11H4Z" fill="#ff5360" />
+          <path d="M10 22L16 11H4Z" fill="#d7dce4" />
+        </svg>
+      </button>
+      <div class="panel">
+        <button id="plus" data-icon="plus" title="Zoom in"></button
+        ><button id="minus" data-icon="minus" title="Zoom out"></button>
+      </div>
+      <button
+        class="panel"
+        id="home"
+        data-icon="fit"
+        title="Fit network"
+      ></button
+      ><button
+        class="panel"
+        id="layers"
+        data-icon="layers"
+        title="Map settings"
+      ></button>
+    </div>
+    <div class="panel" id="settings" hidden>
+      <h3>Map layers</h3>
+      <select id="stations" aria-label="Find a station">
+        <option value="">Find a station…</option></select
+      ><label>City map <input type="checkbox" checked id="city" /></label
+      ><label>Station names <input type="checkbox" checked id="names" /></label
+      ><label>Depth labels <input type="checkbox" id="depth" /></label
+      ><label
+        >Vertical scale
+        <select id="scale">
+          <option value="1">1×</option>
+          <option value="5">5×</option>
+          <option value="15">15×</option>
+        </select></label
+      >
+    </div>
+    <aside class="panel" hidden></aside>
+    <div id="tip"></div>
+    <footer>
+      ©
+      <a href="https://www.openstreetmap.org/copyright" target="_blank"
+        >OpenStreetMap</a
+      >
+      · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> ·
+      <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a>
+    </footer>
+    <dialog class="panel">
+      <button class="close" data-icon="close"></button>
+      <h2>Prague Metro 3D</h2>
+      <p>
+        Drag to pan, use W A S D to move and Q E to change height, scroll to
+        zoom, right-drag or Shift-drag to orbit. Click a station for its depth
+        or a moving train for details. In ride mode, drag around the train.
+        Press Esc to return.
+      </p>
+      <h3>Live service</h3>
+      <p id="health"></p>
+      <p>
+        PID via Golemio ·
+        <a
+          href="https://api.golemio.cz/v2/vehiclepositions/gtfsrt/vehicle_positions.pb"
+          >Vehicle positions</a
+        >
+        and
+        <a
+          href="https://api.golemio.cz/v2/vehiclepositions/gtfsrt/trip_updates.pb"
+          >trip updates</a
+        >, checked every 15 seconds. Only reports under two minutes old appear.
+        Positions are projected onto tracks and motion between reports is
+        estimated. Underground reports may themselves be inferred. Delays refer
+        to the next stop when available.
+      </p>
+      <h3>Network & depth</h3>
+      <p>
+        <a href="https://data.pid.cz/PID_GTFS.zip">PID GTFS</a> · station
+        locations, route shapes and schedules.
+        <a href="https://metroxray.com/praha/stanice/">Metro Xray</a> · platform
+        depths relative to local ground. Budějovická is estimated. The surface
+        is flattened. Depths between stations are interpolated. Tracks beyond
+        terminals are estimated. The city is hidden at track level.
+      </p>
+      <h3>Rolling stock</h3>
+      <p>
+        <a
+          href="https://www.dpp.cz/cs/data/V%C3%BDro%C4%8Dn%C3%AD%20zpr%C3%A1vy/Annual%20report/DPP_ANNUAL_REPORT_2025.pdf#page=27"
+          >DPP annual report</a
+        >
+        · 81-71M on A and B, Siemens M1 on C. Models and track details are
+        procedural approximations. Type is inferred from line.
+      </p>
+      <p>
+        Map data ©
+        <a href="https://www.openstreetmap.org/copyright"
+          >OpenStreetMap contributors</a
+        >
+        (ODbL), via <a href="https://openfreemap.org/">OpenFreeMap</a> and
+        <a href="https://openmaptiles.org/">OpenMapTiles</a>.
+      </p>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

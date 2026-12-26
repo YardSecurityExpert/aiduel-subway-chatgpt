@@ -1,0 +1,23 @@
+{
+  "name": "prague-metro",
+  "version": "1.0.0",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "PORT=4173 node check.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "gtfs-realtime-bindings": "^2.2.0",
+    "pbf": "^5.2.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
